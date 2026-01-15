@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mixer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:url("mixer.png") center -300px/cover fixed no-repeat;font-family:Arial;}
+    .navbar{
+        position:fixed;top:0;width:100%;height:70px;background:rgba(0,0,0,0.55);
+        display:flex;justify-content:space-between;align-items:center;padding:0 30px;
+        backdrop-filter:blur(4px);
+    }
+    .navbar a{color:white;text-decoration:none;font-size:22px;margin-right:20px;}
+    .navbar button{background:white;border:none;padding:10px 25px;border-radius:25px;font-size:20px;cursor:pointer;}
+    .overlay{
+        height:100vh;background:rgba(0,0,0,0.25);
+        display:flex;flex-direction:column;justify-content:center;align-items:center;
+    }
+    .search-container{
+        width:520px;background:white;border-radius:45px;padding:10px 30px;
+        display:flex;align-items:center;margin:20px 0;
+    }
+    .search-container input{flex:1;font-size:20px;border:none;outline:none;}
+    .search-button{padding:18px 55px;font-size:24px;border:none;border-radius:40px;cursor:pointer;}
+    h1{font-size:110px;color:white;letter-spacing:8px;}
+    h2{color:white;margin-bottom:20px;}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <div>
+        <a href="index.html">Home</a>
+        <a href="upload.html">Upload Recipe</a>
+    </div>
+    <button id="loginBtn">Login</button>
+</div>
+
+<div class="overlay">
+    <h1>MIXER</h1>
+    <h2>Type ingredients OR a recipe name</h2>
+
+    <div class="search-container">
+        <input id="ingredientInput" placeholder="chocolate cake or sugar flour eggs">
+    </div>
+
+    <button class="search-button" id="searchBtn">SEARCH</button>
+</div>
+
+<script src="Mixer.js"></script>
+<script>
+document.getElementById("searchBtn").onclick = () => {
+    const q=document.getElementById("ingredientInput").value.trim();
+    if(!q) return alert("Please enter a search.");
+    window.location.href="results.html?query="+encodeURIComponent(q);
+};
+document.getElementById("ingredientInput").addEventListener("keydown",e=>{
+    if(e.key==="Enter") document.getElementById("searchBtn").click();
+});
+</script>
+
+</body>
+</html>

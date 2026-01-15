@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mixer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body, html {
+        height: 100%;
+        width: 100%;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: url("mixer.png") no-repeat center;
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center -300px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        height: 70px;
+        background: rgba(0,0,0,0.55);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 30px;
+        backdrop-filter: blur(4px);
+    }
+
+    .navbar a {
+        color: white;
+        font-size: 22px;
+        font-weight: 600;
+        text-decoration: none;
+        margin-left: 20px;
+    }
+
+    .nav-right button {
+        background: white;
+        color: black;
+        font-size: 20px;
+        padding: 10px 25px;
+        border-radius: 25px;
+        border: none;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .nav-right button:hover {
+        background: #e4e4e4;
+    }
+
+    /* Main Area */
+    .overlay {
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.25);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding-top: 40px;
+    }
+
+    h1 {
+        font-size: 110px;
+        font-weight: 800;
+        color: white;
+        letter-spacing: 8px;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        font-size: 28px;
+        font-weight: 300;
+        color: white;
+        margin-bottom: 35px;
+    }
+
+    .search-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255,255,255,0.95);
+        width: 520px;
+        height: 65px;
+        border-radius: 45px;
+        padding-left: 25px;
+        padding-right: 20px;
+        margin-bottom: 30px;
+    }
+
+    .search-container input {
+        width: 100%;
+        border: none;
+        outline: none;
+        font-size: 20px;
+        background: transparent;
+    }
+
+    .search-icon {
+        font-size: 24px;
+        color: #555;
+    }
+
+    .search-button {
+        background: white;
+        color: black;
+        font-size: 24px;
+        font-weight: 600;
+        padding: 18px 55px;
+        border-radius: 40px;
+        border: none;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .search-button:hover {
+        background: #ececec;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="nav-left">
+        <a href="index.html">Home</a>
+        <a href="upload.html">Upload Recipe</a>
+    </div>
+
+    <div class="nav-right">
+        <button id="loginBtn">Login</button>
+    </div>
+</div>
+
+<div class="overlay">
+    <h1>MIXER</h1>
+    <h2>Enter your ingredients, find a recipe</h2>
+
+    <div class="search-container">
+        <input type="text" placeholder="Enter ingredients">
+        <span class="search-icon">🔍</span>
+    </div>
+
+    <button class="search-button">SEARCH</button>
+</div>
+
+<script src="Mixer.js"></script>
+
+<script>
+    function updateLoginButton() {
+        const loggedIn = localStorage.getItem("loggedIn") === "true";
+        const btn = document.getElementById("loginBtn");
+
+        if (loggedIn) {
+            btn.textContent = "Logout";
+            btn.onclick = () => {
+                localStorage.setItem("loggedIn", "false");
+                location.reload();
+            };
+        } else {
+            btn.textContent = "Login";
+            btn.onclick = () => {
+                window.location.href = "login.html";
+            };
+        }
+    }
+
+    updateLoginButton();
+</script>
+
+</body>
+</html>

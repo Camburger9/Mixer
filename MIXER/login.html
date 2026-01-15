@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login - Mixer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body { margin: 0; background: #f0f0f0; font-family: Arial; }
+
+    .navbar {
+        position: fixed;
+        top: 0; width: 100%; height: 70px;
+        background: rgba(0,0,0,0.55);
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0 30px; backdrop-filter: blur(4px);
+    }
+
+    .navbar a { color: white; font-size: 22px; margin-right: 20px; text-decoration: none; }
+
+    .navbar button { background: white; color: black; padding: 10px 25px;
+        border-radius: 25px; border: none; cursor: pointer; }
+
+    .container {
+        margin-top: 120px; width: 400px; background: white;
+        padding: 30px; border-radius: 20px; margin-inline: auto;
+        box-shadow: 0 0 10px rgba(0,0,0,0.15);
+    }
+
+    input { width: 100%; padding: 10px; margin-bottom: 15px;
+        border-radius: 8px; border: 1px solid #bbb; }
+
+    button.main-btn { background: black; color: white; width: 100%; padding: 12px;
+        border-radius: 10px; font-size: 18px; border: none; cursor: pointer; }
+
+    .secondary-btn { background: #ddd; width: 100%; padding: 10px; margin-top: 10px;
+        border-radius: 8px; cursor: pointer; }
+
+    #createForm { display: none; margin-top: 20px; padding-top: 15px; border-top: 1px solid #ccc; }
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div>
+        <a href="index.html">Home</a>
+        <a href="upload.html">Upload Recipe</a>
+    </div>
+    <button id="loginBtn">Login</button>
+</div>
+
+<div class="container">
+    <h2>Login</h2>
+
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+
+    <button class="main-btn" onclick="doLogin()">Login</button>
+    <button class="secondary-btn" onclick="toggleCreateForm()">Create New User</button>
+
+    <div id="createForm">
+        <h3>Create User</h3>
+        <input id="newUsername" placeholder="New username">
+        <input id="newPassword" type="password" placeholder="New password">
+        <button class="main-btn" onclick="createUser()">Save</button>
+    </div>
+</div>
+
+<script src="Mixer.js"></script>
+
+</body>
+</html>
